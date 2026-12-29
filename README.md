@@ -2,6 +2,8 @@
 
 **English** | [Português](README.pt-BR.md)
 
+[Release v0.7.0](https://github.com/rickjs2005/milweb-video-studio/releases/tag/v0.7.0) · [Changelog](CHANGELOG.md) · [MIT](LICENSE) · [![Python/FFmpeg CI on main](https://github.com/rickjs2005/milweb-video-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rickjs2005/milweb-video-studio/actions/workflows/ci.yml)
+
 > **Type:** a Portuguese-language agent skill with local reference analysis, editable HyperFrames video projects, FFmpeg quality checks and optional local speech/subtitles.
 
 A Portuguese-language skill that helps choose the social network, runs a progressive briefing and creates content: posts, Pins, carousels or videos with research, direction, script, scene generation, editing, audio and review. Built for **Claude Code** and other agents compatible with the `SKILL.md` format.
@@ -10,21 +12,25 @@ A Portuguese-language skill that helps choose the social network, runs a progres
 
 It works for a portfolio Reel, a long tutorial, a Higgsfield scene or a one-off edit fix. The core is editor-agnostic; the modules guide the choice of whichever tool is available.
 
+## Start here
+
+| I want to… | Start with | Requirements |
+| --- | --- | --- |
+| Use the agent skill to plan or produce content | [Install in Claude Code](#install-in-claude-code) | Claude Code or a compatible agent; usage subject to your plan |
+| See a real render without a coding agent | [First render: 10-second local demo](docs/quickstart.md) | Git, Python 3.10+, Node 22+, npm, FFmpeg/ffprobe |
+| Work from an existing video | [Reference production workflow](skills/milweb-video-studio/references/reference-production.md) | An authorized source file, your new content and the relevant local tools |
+
+**Proof of the local workflow:** below are frames at 4 seconds from two actual renders of the same editable fixture. The second changes the text and accent in `content.json`; no external media or paid AI APIs were used.
+
+![Actual demo frames: original STUDIO composition in green on the left, personalized DEMO LAB text and blue accent on the right](docs/images/demo-preview.jpg)
+
+Both outputs were verified as 10.000 s, 1080×1920, 30 fps, H.264/AAC in a clean Linux release clone; the [validation record](docs/validation.md) describes what was and was not tested. The synthetic demo is not a recreation of an unseen video.
+
 ## Video from a reference — v0.7.0
 
-Send a reference video and your new content. The agent inspects the reference, maps its visual language to the new piece, authors an editable composition and runs the local tools. See [the production workflow](skills/milweb-video-studio/references/reference-production.md). The toolchain does not require paid AI APIs; the coding agent still uses your plan.
+Send an accessible reference and your new content. The agent analyzes the real media, maps its visual language to a new composition, renders with the available tools and reviews the actual result. Author scenes in `composition.html.in` and text in `content.json`; `index.html` is generated. The local CLI can run independently of Claude Code. Optional speech uses local Kokoro ONNX/faster-whisper models.
 
-```bash
-python skills/milweb-video-studio/scripts/studio.py doctor
-python skills/milweb-video-studio/scripts/studio.py new videos/demo --demo
-npm --prefix videos/demo install
-node videos/demo/node_modules/hyperframes/bin/hyperframes.mjs browser ensure
-python skills/milweb-video-studio/scripts/studio.py render videos/demo
-```
-
-The demo is an explicit synthetic fixture, not an automatic recreation of an unseen video. Author project scenes in `composition.html.in`; `index.html` is generated. Optional speech uses local Kokoro ONNX/faster-whisper models.
-
-Dependencies have different licenses: GSAP uses its own license, so this toolchain should not be described as 100% open source. See [THIRD_PARTY.md](THIRD_PARTY.md) and the [validation record](docs/validation.md).
+See the [production workflow](skills/milweb-video-studio/references/reference-production.md). No paid AI API is required for the local demo; internet is needed to obtain dependencies. Dependency licenses differ (including GSAP's own license), so do not describe the entire toolchain as 100% open source. See [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## What it does
 
@@ -51,20 +57,20 @@ Dependencies have different licenses: GSAP uses its own license, so this toolcha
 
 ## Install in Claude Code
 
-With Node.js/npm, use the skills installer:
+With Node.js/npm, run the skills installer from the project where you intend to use it. The release reference pins the tested version:
 
 ```bash
-npx skills add rickjs2005/milweb-video-studio --skill milweb-video-studio -a claude-code -g
+npx skills add rickjs2005/milweb-video-studio@v0.7.0 --skill milweb-video-studio -a claude-code
 ```
 
-Review the options shown. `-g` installs for use across your projects; without it, the install is local to the project. Check that Claude recognizes `/milweb-video-studio`. The installer is an external tool; see its [documentation](https://github.com/vercel-labs/skills).
+Review the source, install scope and any audit findings before approving. The default here is project-local; add `-g` only if you want installation across projects. The external installer can list the skill without installing it: `npx skills add rickjs2005/milweb-video-studio@v0.7.0 --list`. See its [documentation](https://github.com/vercel-labs/skills). Start a new Claude Code session and check that `/milweb-video-studio` is recognized. The isolated installer test validated the files, not a live agent session or Windows installation.
 
 ### Manual alternative on Windows / PowerShell
 
 In the folder where you keep your repositories:
 
 ```powershell
-git clone https://github.com/rickjs2005/milweb-video-studio.git
+git clone --depth 1 --branch v0.7.0 https://github.com/rickjs2005/milweb-video-studio.git
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao clonar o repositorio.' }
 $skillTarget = Join-Path $env:USERPROFILE '.claude\skills\milweb-video-studio'
 if (Test-Path $skillTarget) { throw 'A skill ja existe. Compare as versoes antes de atualizar.' }
@@ -75,7 +81,7 @@ Copy-Item -Recurse '.\milweb-video-studio\skills\milweb-video-studio' $skillTarg
 ### Manual alternative on macOS / Linux
 
 ```bash
-git clone https://github.com/rickjs2005/milweb-video-studio.git
+git clone --depth 1 --branch v0.7.0 https://github.com/rickjs2005/milweb-video-studio.git
 mkdir -p ~/.claude/skills
 if [ ! -e ~/.claude/skills/milweb-video-studio ]; then
   cp -R milweb-video-studio/skills/milweb-video-studio ~/.claude/skills/
@@ -130,7 +136,7 @@ $milwebAgentFiles | Copy-Item -Destination $milwebAgentTarget
 
 These instructions follow the [official subagents documentation](https://code.claude.com/docs/en/sub-agents). They do not set a fixed model, expanded permissions or automatic publishing. The skill remains usable without subagents, applying the profiles sequentially and stating that mode. Installation and execution on the user's computer still need to be verified.
 
-## First test, without spending credits
+## First test, without paid media generation
 
 In Claude Code (the prompt is in Portuguese, like the skill):
 
@@ -201,7 +207,7 @@ The content is original and uses public projects as study references, without bu
 
 Open an issue with an anonymized briefing, observed behavior, desired result and tool versions. To propose a rule, explain its context and exceptions. Do not send private videos, credentials or client content without authorization. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The script tests run on GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) with Python 3.13 and FFmpeg.
+The script tests run on [GitHub Actions](.github/workflows/ci.yml) on Ubuntu with Python 3.13 and FFmpeg. CI checks the local scripts, not a full renderer, the agent or Windows. See [the local demo](docs/quickstart.md) for a render test.
 
 ## Security
 

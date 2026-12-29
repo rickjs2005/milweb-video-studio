@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Private security reporting / Reporte privado de segurança"
+    url: https://github.com/rickjs2005/milweb-video-studio/security
+    about: "If available, use private reporting. Never publish vulnerability details in an issue."
