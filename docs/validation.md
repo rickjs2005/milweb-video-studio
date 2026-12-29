@@ -1,5 +1,17 @@
 # Histórico de validação
 
+## Revalidação da v0.7.0 — 28/12/2026
+
+Teste independente a partir do commit da tag `5b6b107c78851c2d56ce6bdb87ac55974923effa` (Linux, Python 3.12.16, Node 24.24.0, npm 11.21.3, FFmpeg 7.1.6, HyperFrames 0.8.162, Chrome Headless Shell 152.0.7977.30).
+
+- O `doctor` confirmou as ferramentas essenciais. Os **17 testes** do repositório passaram.
+- Demo original e variante com texto/cor em `content.json`: ambos renderizados em qualidade draft, GPU por software e 1 worker, em 34,8 s e 32,8 s neste ambiente. Ambos medem 10,000 s, 1080×1920, 30 fps, H.264/AAC, decode completo aprovado, áudio presente, −17,88 LUFS e −7,17 dBTP. Não foram detectados intervalos pretos ou inícios de silêncio na medição.
+- Checks dos dois projetos sem erros; 2 avisos de estrutura aninhada e 10 informações de layout por execução. Análise inicial: 40 quadros em 4 fps, 18 amostras de revisão e duas mudanças candidatas, não cortes confirmados. Quadros reais do original e variante foram inspecionados (título, cartão, detalhe e fechamento). A [prévia](images/demo-preview.jpg) mostra os quadros a 4 s de ambos.
+- O CLI externo `skills` 1.12.2 listou a tag e instalou localmente a skill em um projeto Linux isolado, com alvo Claude Code. Os 27 arquivos instalados coincidiram com os arquivos da release e o `doctor` pôde ser chamado pela pasta instalada. Isso valida cópia e instruções de instalação, não o carregamento ou as permissões numa sessão real do Claude Code. Alertas de auditoria do instalador não foram tratados como certificação de segurança; a análise individual completa não foi verificada.
+- Não foi executada reprodução/escuta perceptiva integral, sessão real do agente, instalação Windows, prévia Studio ao vivo, voz/ASR ou fidelidade a vídeo de referência real. As medições são evidência técnica, não aprovação criativa.
+
+Reproduza com o [guia do primeiro render](quickstart.md#pt-br).
+
 ## Versão 0.7.0 — 15/10/2026
 
 Fluxo executável para análise local, composição por referência, render HyperFrames, comparação, voz local, ASR e legendas. Esta revisão gerou arquivos de vídeo reais, além de atualizar as instruções.

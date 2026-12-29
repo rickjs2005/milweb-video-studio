@@ -17,3 +17,5 @@ Não há afiliação oficial com os projetos citados.
 - faster-whisper e FFmpeg: dependências opcionais/externas conforme o trabalho.
 
 Os templates HTML, a composição demonstrativa e o áudio sintetizado pelo script são originais deste projeto. Não foram copiados arquivos das skills pesquisadas. Os links para receitas externas são referências técnicas; conferir a licença antes de reutilizar código ou ativos.
+
+A [imagem comparativa](docs/images/demo-preview.jpg) contém quadros renderizados do fixture original e uma variante de conteúdo sintético deste projeto; não contém material de cliente, bibliotecas, fontes em arquivo nem gravações de terceiros. As dependências continuam instaladas separadamente.

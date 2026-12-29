@@ -12,3 +12,9 @@ renders/
 *.mp3
 .DS_Store
 Thumbs.db
+
+# Local-only video projects, reference downloads, models and customer media.
+/videos/
+/referencias/
+/local-media/
+/models/
